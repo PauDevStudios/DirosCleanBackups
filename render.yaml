@@ -1,0 +1,22 @@
+services: []
+
+cron:
+  - name: postgres-backup
+    schedule: "0 * * * *"
+    command: ./backup.sh
+    envVars:
+      - key: DB_HOST
+        value: tuhost.aivencloud.com
+      - key: DB_PORT
+        value: "25000"
+      - key: DB_USER
+        value: tuusuario
+      - key: DB_PASSWORD
+        value: tucontraseña
+      - key: DB_NAME
+        value: basededatos
+      - key: RCLONE_CONFIG_DRIVE_TYPE
+        value: drive
+      - key: RCLONE_CONFIG_DRIVE_TOKEN
+        value: >-
+          { "access_token": "...", "refresh_token": "...", ... }
